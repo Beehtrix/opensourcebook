@@ -26,7 +26,8 @@ export function FolderField({
   const [path, setPath] = useState("");
 
   function pickTyped() {
-    if (path.trim()) onPick(path.trim());
+    if (busy || !path.trim()) return;
+    onPick(path.trim());
   }
 
   if (dialog) {
